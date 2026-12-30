@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -16,7 +17,9 @@
       --accent: #76ddcb;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
@@ -57,7 +60,7 @@
 
     .documents {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 285px), 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
       gap: 16px;
     }
 
@@ -110,6 +113,12 @@
       font-weight: 650;
     }
 
+    .description {
+      display: block;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
     .file-name {
       display: block;
       color: var(--muted);
@@ -130,15 +139,24 @@
     }
 
     @media (max-width: 480px) {
-      main { padding: 40px 16px; }
-      .document { padding: 16px; gap: 12px; }
+      main {
+        padding: 40px 16px;
+      }
+
+      .document {
+        padding: 16px;
+        gap: 12px;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .document { transition: none; }
+      .document {
+        transition: none;
+      }
     }
   </style>
 </head>
+
 <body>
   <main>
     <header>
@@ -150,31 +168,62 @@
       <h2 id="documents-heading">Документы</h2>
 
       <div class="documents">
-        <!-- Для нового документа скопируй карточку и измени href, название и имя файла. -->
-        <a class="document" href="./VPN-Launch.html" target="_blank" rel="noopener noreferrer" aria-label="VPN Launch — открыть в новой вкладке">
+        <!-- Новые документы добавляются копированием карточки. -->
+        <a class="document" href="./START.html" target="_blank" rel="noopener noreferrer"
+          aria-label="Рабочая сессия — открыть в новой вкладке">
+          <span class="file-icon" aria-hidden="true">HTML</span>
+          <span class="document-text">
+            <span class="document-name">Рабочая сессия</span>
+            <span class="description">Оперативный план и карточки задач</span>
+            <span class="file-name">START.html</span>
+          </span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="document" href="./VPN-Launch.html" target="_blank" rel="noopener noreferrer"
+          aria-label="VPN Launch — открыть в новой вкладке">
           <span class="file-icon" aria-hidden="true">HTML</span>
           <span class="document-text">
             <span class="document-name">VPN Launch</span>
+            <span class="description">План запуска, смета и экономика</span>
             <span class="file-name">VPN-Launch.html</span>
           </span>
           <span class="arrow" aria-hidden="true">↗</span>
         </a>
-      </div>
-      <div class="documents">
-        <!-- Для нового документа скопируй карточку и измени href, название и имя файла. -->
-        <a class="document" href="./VPN-Workspace/VPN-Graphify" target="_blank" rel="noopener noreferrer" aria-label="VPN Launch — открыть в новой вкладке">
+        <a class="document" href="./graphify-out/graph.html" target="_blank" rel="noopener noreferrer"
+          aria-label="Graphify — карта знаний — открыть в новой вкладке">
           <span class="file-icon" aria-hidden="true">HTML</span>
           <span class="document-text">
-            <span class="document-name">VPN-Workspace/VPN-Graphify</span>
-            <span class="file-name">VPN-Workspace/VPN-Graphify</span>
+            <span class="document-name">Graphify — карта знаний</span>
+            <span class="description">Интерактивный граф проекта</span>
+            <span class="file-name">graphify-out/graph.html</span>
+          </span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="document" href="./START-note.html" target="_blank" rel="noopener noreferrer"
+          aria-label="Пояснительная записка — открыть в новой вкладке">
+          <span class="file-icon" aria-hidden="true">HTML</span>
+          <span class="document-text">
+            <span class="document-name">Пояснительная записка</span>
+            <span class="description">Рабочая записка основателя</span>
+            <span class="file-name">START-note.html</span>
+          </span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="document" href="./docs/VPN-Brief.html" target="_blank" rel="noopener noreferrer"
+          aria-label="Паспорт проекта — открыть в новой вкладке">
+          <span class="file-icon" aria-hidden="true">HTML</span>
+          <span class="document-text">
+            <span class="document-name">Паспорт проекта</span>
+            <span class="description">Решения, технологический стек и материалы</span>
+            <span class="file-name">docs/VPN-Brief.html</span>
           </span>
           <span class="arrow" aria-hidden="true">↗</span>
         </a>
       </div>
-
     </section>
 
     <footer>Документы открываются в отдельной вкладке.</footer>
   </main>
 </body>
+
 </html>
