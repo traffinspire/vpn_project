@@ -132,6 +132,22 @@
       font-size: 22px;
     }
 
+    .document[aria-disabled="true"] {
+      opacity: .68;
+      cursor: default;
+    }
+
+    .document[aria-disabled="true"]:hover {
+      background: var(--surface);
+      border-color: var(--line);
+    }
+
+    .file-status {
+      display: block;
+      color: #f1c28d;
+      font-size: 12px;
+    }
+
     footer {
       margin-top: 30px;
       color: var(--muted);
@@ -169,7 +185,7 @@
 
       <div class="documents">
         <!-- Новые документы добавляются копированием карточки. -->
-        <a class="document" href="./START.html" target="_blank" rel="noopener noreferrer"
+        <a class="document" href="./START.html" data-path="START.html" target="_blank" rel="noopener noreferrer"
           aria-label="Рабочая сессия — открыть в новой вкладке">
           <span class="file-icon" aria-hidden="true">HTML</span>
           <span class="document-text">
@@ -179,8 +195,8 @@
           </span>
           <span class="arrow" aria-hidden="true">↗</span>
         </a>
-        <a class="document" href="./VPN-Launch.html" target="_blank" rel="noopener noreferrer"
-          aria-label="VPN Launch — открыть в новой вкладке">
+        <a class="document" href="./VPN-Launch.html" data-path="VPN-Launch.html" target="_blank"
+          rel="noopener noreferrer" aria-label="VPN Launch — открыть в новой вкладке">
           <span class="file-icon" aria-hidden="true">HTML</span>
           <span class="document-text">
             <span class="document-name">VPN Launch</span>
@@ -189,8 +205,8 @@
           </span>
           <span class="arrow" aria-hidden="true">↗</span>
         </a>
-        <a class="document" href="./graphify-out/graph.html" target="_blank" rel="noopener noreferrer"
-          aria-label="Graphify — карта знаний — открыть в новой вкладке">
+        <a class="document" href="./graphify-out/graph.html" data-path="graphify-out/graph.html" target="_blank"
+          rel="noopener noreferrer" aria-label="Graphify — карта знаний — открыть в новой вкладке">
           <span class="file-icon" aria-hidden="true">HTML</span>
           <span class="document-text">
             <span class="document-name">Graphify — карта знаний</span>
@@ -199,31 +215,95 @@
           </span>
           <span class="arrow" aria-hidden="true">↗</span>
         </a>
-        <a class="document" href="./START-note.html" target="_blank" rel="noopener noreferrer"
-          aria-label="Пояснительная записка — открыть в новой вкладке">
-          <span class="file-icon" aria-hidden="true">HTML</span>
-          <span class="document-text">
-            <span class="document-name">Пояснительная записка</span>
-            <span class="description">Рабочая записка основателя</span>
-            <span class="file-name">START-note.html</span>
-          </span>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </a>
-        <a class="document" href="./docs/VPN-Brief.html" target="_blank" rel="noopener noreferrer"
-          aria-label="Паспорт проекта — открыть в новой вкладке">
-          <span class="file-icon" aria-hidden="true">HTML</span>
-          <span class="document-text">
-            <span class="document-name">Паспорт проекта</span>
-            <span class="description">Решения, технологический стек и материалы</span>
-            <span class="file-name">docs/VPN-Brief.html</span>
-          </span>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </a>
       </div>
     </section>
 
-    <footer>Документы открываются в отдельной вкладке.</footer>
+    <footer>Документы открываются в отдельной вкладке.<div id="navigation-status" role="status" aria-live="polite">
+      </div>
+    </footer>
   </main>
+  <script>
+    // GitHub Pages: determine which actual layout was uploaded.
+    // Existing HTML files are never modified.
+    async function checkFile(path) {
+      const url = new URL(path, window.location.href);
+      try {
+        let response = await fetch(url, { method: "HEAD", cache: "no-store" });
+        if (response.status === 405 || response.status === 501) {
+          response = await fetch(url, { cache: "no-store" });
+          if (response.body) response.body.cancel().catch(() => { });
+        }
+        return response.ok ? "available" : "missing";
+      } catch {
+        return "unknown";
+      }
+    }
+
+    async function configureNavigation() {
+      if (!["http:", "https:"].includes(window.location.protocol)) return;
+
+      const cards = [...document.querySelectorAll("a.document[data-path]")];
+      const status = document.getElementById("navigation-status");
+      status.textContent = "Проверяем наличие документов…";
+
+      for (const card of cards) {
+        card.setAttribute("aria-disabled", "true");
+        card.addEventListener("click", event => {
+          if (card.getAttribute("aria-disabled") === "true") event.preventDefault();
+        });
+      }
+
+      const results = await Promise.all(cards.map(async card => {
+        const path = card.dataset.path;
+        const root = "./" + path;
+        const nested = "./VPN-Graphify/" + path;
+        const [rootState, nestedState] = await Promise.all([
+          checkFile(root), checkFile(nested)
+        ]);
+        return { card, root, nested, rootState, nestedState };
+      }));
+
+      // Prefer the folder containing the complete working session rather than
+      // an old copy of VPN-Launch.html left in the repository root.
+      const session = results.find(item => item.card.dataset.path === "START.html");
+      const preferNested = session && session.nestedState === "available" &&
+        session.rootState !== "available";
+      let missing = 0;
+      let unknown = 0;
+
+      for (const item of results) {
+        const candidates = preferNested
+          ? [[item.nested, item.nestedState], [item.root, item.rootState]]
+          : [[item.root, item.rootState], [item.nested, item.nestedState]];
+        const available = candidates.find(([, state]) => state === "available");
+        const uncertain = candidates.find(([, state]) => state === "unknown");
+        const chosen = available || uncertain;
+        if (chosen) {
+          item.card.href = chosen[0];
+          item.card.querySelector(".file-name").textContent = chosen[0].replace(/^\.\//, "");
+          item.card.removeAttribute("aria-disabled");
+          if (!available) unknown++;
+        } else {
+          missing++;
+          item.card.removeAttribute("href");
+          item.card.removeAttribute("target");
+          item.card.setAttribute("role", "link");
+          const note = document.createElement("span");
+          note.className = "file-status";
+          note.textContent = "Файл ещё не опубликован";
+          item.card.querySelector(".document-text").appendChild(note);
+        }
+      }
+
+      status.textContent = missing
+        ? "Не найдены документы: " + missing + ". Загрузите исходные файлы, сохраняя их имена и папки."
+        : unknown
+          ? "Не удалось проверить часть ссылок. Попробуйте открыть документы."
+          : "";
+    }
+
+    configureNavigation();
+  </script>
 </body>
 
 </html>
