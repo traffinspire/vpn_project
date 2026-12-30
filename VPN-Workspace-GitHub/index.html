@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>VPN Project — Документация</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #10151d;
+      --surface: #18212d;
+      --line: #303d4c;
+      --text: #f0f5fa;
+      --muted: #a6b5c6;
+      --accent: #76ddcb;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+
+    main {
+      max-width: 960px;
+      margin: auto;
+      padding: 64px 24px 80px;
+    }
+
+    header {
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 28px;
+      margin-bottom: 28px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(30px, 6vw, 46px);
+      line-height: 1.15;
+      letter-spacing: -0.035em;
+    }
+
+    h2 {
+      font-size: 18px;
+      margin: 0 0 16px;
+    }
+
+    header p {
+      margin: 10px 0 0;
+      color: var(--muted);
+    }
+
+    .documents {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+      gap: 16px;
+    }
+
+    .document {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 22px;
+      min-height: 104px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      color: inherit;
+      text-decoration: none;
+      transition: border-color .16s, background .16s;
+    }
+
+    .document:hover {
+      border-color: var(--accent);
+      background: #202e3c;
+    }
+
+    .document:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    .file-icon {
+      flex: 0 0 auto;
+      width: 42px;
+      height: 48px;
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      border: 1px solid #35645f;
+      border-radius: 8px;
+      background: #1c3838;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .document-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .document-name {
+      display: block;
+      font-size: 17px;
+      font-weight: 650;
+    }
+
+    .description {
+      display: block;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .file-name {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      overflow-wrap: anywhere;
+    }
+
+    .arrow {
+      color: var(--accent);
+      flex: 0 0 auto;
+      font-size: 22px;
+    }
+
+    footer {
+      margin-top: 30px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 480px) {
+      main { padding: 40px 16px; }
+      .document { padding: 16px; gap: 12px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .document { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>VPN Project</h1>
+      <p>Документация проекта</p>
+    </header>
+
+    <section aria-labelledby="documents-heading">
+      <h2 id="documents-heading">Документы</h2>
+
+      <div class="documents">
+        <!-- Новые документы добавляются копированием карточки. -->
+        <a class="document" href="./START.html" target="_blank" rel="noopener noreferrer" aria-label="Рабочая сессия — открыть в новой вкладке">
+          <span class="file-icon" aria-hidden="true">HTML</span>
+          <span class="document-text">
+            <span class="document-name">Рабочая сессия</span>
+            <span class="description">Оперативный план и карточки задач</span>
+            <span class="file-name">START.html</span>
+          </span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="document" href="./VPN-Launch.html" target="_blank" rel="noopener noreferrer" aria-label="VPN Launch — открыть в новой вкладке">
+          <span class="file-icon" aria-hidden="true">HTML</span>
+          <span class="document-text">
+            <span class="document-name">VPN Launch</span>
+            <span class="description">План запуска, смета и экономика</span>
+            <span class="file-name">VPN-Launch.html</span>
+          </span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="document" href="./graphify-out/graph.html" target="_blank" rel="noopener noreferrer" aria-label="Graphify — карта знаний — открыть в новой вкладке">
+          <span class="file-icon" aria-hidden="true">HTML</span>
+          <span class="document-text">
+            <span class="document-name">Graphify — карта знаний</span>
+            <span class="description">Интерактивный граф проекта</span>
+            <span class="file-name">graphify-out/graph.html</span>
+          </span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="document" href="./START-note.html" target="_blank" rel="noopener noreferrer" aria-label="Пояснительная записка — открыть в новой вкладке">
+          <span class="file-icon" aria-hidden="true">HTML</span>
+          <span class="document-text">
+            <span class="document-name">Пояснительная записка</span>
+            <span class="description">Рабочая записка основателя</span>
+            <span class="file-name">START-note.html</span>
+          </span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="document" href="./docs/VPN-Brief.html" target="_blank" rel="noopener noreferrer" aria-label="Паспорт проекта — открыть в новой вкладке">
+          <span class="file-icon" aria-hidden="true">HTML</span>
+          <span class="document-text">
+            <span class="document-name">Паспорт проекта</span>
+            <span class="description">Решения, технологический стек и материалы</span>
+            <span class="file-name">docs/VPN-Brief.html</span>
+          </span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <footer>Документы открываются в отдельной вкладке.</footer>
+  </main>
+</body>
+</html>
